@@ -28,5 +28,7 @@ Enter the following information into your [terminal](https://www.iterm2.com/) - 
 
 3.  [Illumina utilities](https://github.com/merenlab/illumina-utils#installing) - I use the virtual env approach here as well.
 
+## Now we are ready to play with some real sequence data. Download the 16S rRNA gene sequences from [here]
+
 
 
