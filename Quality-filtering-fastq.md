@@ -22,7 +22,8 @@
 5.  Merge the reads (or quality filter)
 
     ls *.ini | sed 's/\.ini//g' > samples.txt
-    for i in "`cat samples.txt`"; do iu-merge-pairs $i'.ini' -o $i'-merged' --enforce-Q30-check; done
+
+    for i in `cat samples.txt`; do iu-merge-pairs $i'.ini' -o $i'-merged' --enforce-Q30-check; done
 
 
 
