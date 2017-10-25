@@ -1,0 +1,31 @@
+## Now we are ready to play with some real sequence data. Download the 16S rRNA gene sequences from [here]() and the barcode to index file [here]()
+1. Make a directory for the 16S tutorial.
+
+    mkdir ~/med-tutorial-16S
+
+2. Copy the data to this location and unzip the files: These are MiSeq data 250bp reads that are "mergable"
+
+    gunzip *.gz
+
+3. Demultiplex the data
+
+    mkdir demultiplex
+
+    iu-demultiplex -s barcode_to_sample.txt --r1 Undetermined_S0_L001_R1_001.fastq --r2 Undetermined_S0_L001_R2_001.fastq --index Undetermined_S0_L001_I1_001.fastq -o demultiplexed -x
+
+4.  Generate a configs file for each sample
+
+    cd demultiplexed
+
+    iu-gen-configs 00_DEMULTIPLEXING_REPORT
+
+5.  Merge the reads (or quality filter)
+
+    ls *.ini | sed 's/\.ini//g' > samples.txt
+    for i in `cat samples.txt`; do iu-merge-pairs $i'.ini' -o $i'-merged' --enforce-Q30-check; done
+
+
+
+make a list of your sample names
+ 
+    ls *.fastq 
