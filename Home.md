@@ -1,6 +1,6 @@
-### Anvio and MED tutorials
+# Anvio and MED tutorials
 ## Software and Tutorial Information
-# Required Software - Installation instructions
+### Required Software - Installation instructions
 1. [Oligotyping (MED)](http://merenlab.org/2014/08/16/installing-the-oligotyping-pipeline/)
 Here are my recommendations for install. You may need to install [virtualenv](https://virtualenv.pypa.io/en/stable/installation/) to get going
 
@@ -24,4 +24,9 @@ Enter the following information into your [terminal](https://www.iterm2.com/) - 
     mkdir -p ~/.matplotlib
     echo 'backend: Agg' >> ~/.matplotlib/matplotlibrc
 
-Anvi'o and MED have excellent tutorials of their own and we will reference them throughout our workshop.
+2. [Anvi'o](http://merenlab.org/2016/06/26/installation-v2/) - I prefer the virtual environment approach but this is up to you.  Many people like [Homebrew](http://merenlab.org/2016/06/26/installation-v2/#painless-installation-with-homebrew) 
+
+3.  [Illumina utilities](https://github.com/merenlab/illumina-utils#installing) - I use the virtual env approach here as well.
+
+
+
