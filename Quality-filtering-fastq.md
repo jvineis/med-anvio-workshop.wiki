@@ -25,8 +25,6 @@
 
     for i in `cat samples.txt`; do iu-merge-pairs $i'.ini' -o $i'-merged' --enforce-Q30-check; done
 
+6.  Filter the merged reads that have more than three mismatches
 
-
-make a list of your sample names
- 
-    ls *.fastq 
+    for i in `cat samples.txt`; do iu-filter-merged-reads $i'-merged_MERGED' -m 3; done
