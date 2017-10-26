@@ -1,0 +1,33 @@
+# Here we use the merged and filtered illumina 16s rRNA genes as input to MED and visualize the resulting amplicon sequence variants (ASV)s using phyloseq
+
+1.  Merge all of the sequences together
+
+    cat *MERGED-MAX-MISMATCH-3 > sequences-to-oligotype.fa
+
+    o-pad-with-gaps sequences-to-oligotype.fa -o sequences-to-oligotype-padded.fa
+
+2.  Run MED
+
+    decompose sequences-to-oligotype-padded.fa -M 20  
+
+3.  Explore the output!
+4.  Here is a way to assign taxonomy using [vsearch](https://github.com/torognes/vsearch).  The NODE-REPRESENTATIVES.fa is a file produced by the decompose command.  First we need to remove the "-" characters from this file.
+
+    sed 's/-//g' NODE-REPRESENTATIVES.fa > NODE-REPRESENTATIVES--.fa
+    mv NODE-REPRESENTATIVES--.fa NODE-REPRESENTATIVES.fa
+    grep ">" NODE-REPRESENTATIVES.fasta | cut -f 1 -d "|" | sed 's/>//g' > NODE-IDs.txt
+
+5.  Then we search our sequences against the silva tax table
+
+    vsearch --usearch_global NODE-REPRESENTATIVES.fasta --db /groups/g454/blastdbs/gast_distributions/silva119.fa --blast6out NODE-HITS.txt --id 0.6
+
+6. Now we can make a phyloseq taxa object using this [script]()
+
+    python ~/scripts/mu-silva_ids_to_phyloseq.py ~/scripts/databas/silva119.tax NODE-HITS.txt NODE-IDs.txt
+
+7.  Ok.  Its R time  We are going to start by entering in this function and hope that everything goes great.  Then we will try to run this in R.  
+
+     
+
+    
+    
