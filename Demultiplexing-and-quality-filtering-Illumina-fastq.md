@@ -1,7 +1,7 @@
 ## Now we are ready to play with some real sequence data. Download the 16S rRNA gene sequences and the barcode to index file located [here](https://www.dropbox.com/home/med-anvio-workshop/rRNA16S)
 1. Make a directory for the 16S tutorial.
 
-    mkdir ~/med-tutorial-16S
+    mkdir ~/Documents/med-tutorial-16S
 
 2. Copy the data to this location and unzip the files: These are MiSeq data 250bp reads that are "mergable"
 
