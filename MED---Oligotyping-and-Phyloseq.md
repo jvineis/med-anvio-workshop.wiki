@@ -30,6 +30,16 @@
 
 ## 8.  Ok.  Its R time  We are going to start by entering in this function and hope that everything goes great.  Then we will try to run this in R.  
 
+    phy <- create_phyloseq_object("path_to_MATRIX-COUNT.txt", "path_to_PHYLOSEQ-TAX-OBJECT.txt", "path_to_metadata.txt")
+    plot_bar(phy, "samples")
+
+### Transform into a percent relative abundance
+
+    phy_abund <- transform_sample_counts(phy, function(x) x/sum(x)*100)
+    plot_bar(phy_abund, "samples", fill = "Class")
+
+### There are many other descriptive and analytical operations within phyloseq.  Now you have some data to explore.
+
      
 
     
