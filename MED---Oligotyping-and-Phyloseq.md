@@ -25,7 +25,10 @@
 
     python ~/scripts/mu-silva_ids_to_phyloseq.py ~/scripts/databas/silva119.tax NODE-HITS.txt NODE-IDs.txt
 
-## 7.  Ok.  Its R time  We are going to start by entering in this function and hope that everything goes great.  Then we will try to run this in R.  
+## 7.  Because my script is stupid and it doesn't sort the output of the phyloseq object.. we have to do it manually.  If you are reading this and its 2018 and I still haven't fixed it.  thats terrible.  You can open in excel and sort the nodes. But I use emacs to save time.
+
+
+## 8.  Ok.  Its R time  We are going to start by entering in this function and hope that everything goes great.  Then we will try to run this in R.  
 
      
 
