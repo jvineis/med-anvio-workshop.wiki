@@ -31,6 +31,9 @@ Enter the following information into your [terminal](https://www.iterm2.com/) - 
 4.  All third party software is pretty much optional, but the workshop might be more valuable if you have these installed.
 See the [anvio third party software](http://merenlab.org/2016/06/18/installing-third-party-software/).
 
+5.  [Gephi]( https://gephi.org/users/download/) is also nice for visualization
+
+6.  [Phyloseq](https://joey711.github.io/phyloseq/install.html) is great to explore 16S data
 
 
 
