@@ -38,7 +38,7 @@
     phy_abund <- transform_sample_counts(phy, function(x) x/sum(x)*100)
     plot_bar(phy_abund, "samples", fill = "Class")
 
-### There are many other descriptive and analytical operations within phyloseq.  Now you have some data to explore.
+### There are many other descriptive and analytical operations within phyloseq.  Now you have some data to explore.  Just keep in mind how much data we left behind.  Knowing where you lost data along the way is one of the biggest advantages to processing your data according to this tutorial.
 
      
 
