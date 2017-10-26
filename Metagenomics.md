@@ -14,4 +14,21 @@
 
     ls *Raw.bam | cut -f 1 -d "-"
 
+### 3.  Now you can profile your samples
+
+    #!/bin/bash
+    module load python/3.6.3-201710101533
+
+    for i in `cat samples.txt`
+    do
+        anvi-profile -c p214_contigs.db -i "$i".bam -T 30 -o "$i"-profile -W
+    done
+
+### 4.  Merge the profiles
+
+    anvi-merge *profile/PROFILE.db -c p214_contigs.db -o p214-merged
+
+#### 5. We can also add some functional genes and taxonomy using the following commands.  You can add information to the contigs database any time which is great.  
+
+#### Here is how to generate taxonomy for your gene calls with [centrifuge](http://merenlab.org/2016/06/18/importing-taxonomy/#centrifuge-output)
     
