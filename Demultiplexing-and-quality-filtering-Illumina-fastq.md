@@ -28,3 +28,5 @@
 6.  Filter the merged reads that have more than three mismatches
 
     for i in `cat samples.txt`; do iu-filter-merged-reads $i'-merged_MERGED' -m 3; done
+
+## You should now have a directory with merged and quality filtered data! Well done!  The next step is to run some kind of bioinformatics analysis.  If these are 16S rRNA gene sequences.. Its time to MED/oligotype.
