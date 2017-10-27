@@ -1,4 +1,4 @@
-#  Example of Anvio metagenomics workflow
+#  Example of Anvio metagenomics workflow  There is a way better and more comprehensive tutorial [here](http://merenlab.org/2016/06/22/anvio-tutorial-v2/)
 ## The input for this example can be found [here](https://www.dropbox.com/home/med-anvio-workshop/metagenomics)
 ## Step one is to download these files to a directory somewhere like here ~/Documents/med-anvio-workshop-metagenomics/
 ## The data we are working with is a meta assembly of three samples obtained from patients with IBD.  The total reads going into the assembly was about 145,000,000 merged reads.  I mapped back each of the individual datasets to the assembly using CLC genomics workbench.  
@@ -9,6 +9,10 @@
     anvi-gen-contigs-database -f p214_contigs.fa -o p214_contigs.db 
     anvi-run-hmms -c p214_contigs.fa
     
+#### if you have errors associated with your headers that anvio doesn't like. You can try this on your fasta file.  In this case its called "contigs.fa"
+    anvi-script-reformat-fasta contigs.fa -o contigs-fixed.fa -l 0 --simplify-names
+
+
 ### 2. We are going to skip this step too, but this is how I would generate the initialize bam files that are ready for anvio input.
 #### first make a list of your sample names based on the bam files in the directory.  My samples are called p6M-Raw.bam, p7M-Raw.bam, p8M-Raw.bam.  To create a list of samples that can be useful for processing I usually do something like this
 
@@ -28,7 +32,18 @@
 
     anvi-merge *profile/PROFILE.db -c p214_contigs.db -o p214-merged
 
-#### 5. We can also add some functional genes and taxonomy using the following commands.  You can add information to the contigs database any time which is great.  
+### 5. We can also add some functional genes and taxonomy using the following commands.  You can add information to the contigs database any time which is great.  
 
-#### Here is how to generate taxonomy for your gene calls with [centrifuge](http://merenlab.org/2016/06/18/importing-taxonomy/#centrifuge-output)
+#### Here is how to generate taxonomy for your gene calls with [centrifuge](http://merenlab.org/2016/06/18/importing-taxonomy/#centrifuge-output).  It can be a little tricky to install, so maybe we can focus on this at some point during a break.  I think it adds a lot to the analysis.  We will skip this step for now as well.
+   
+    anvi-get-dna-sequences-for-gene-calls -c p214_contigs.db -o gene-calls.fa # exports the genes for taxonomic assignment
+    centrifuge -f -x $CENTRIFUGE_BASE/p+h+v/p+h+v gene-calls.fa -S centrifuge_hits.tsv # run centrifuge on the gene calls
+    anvi-import-taxonomy -c p214_contigs.db -i centrifuge_report.tsv centrifuge_hits.tsv -p centrifuge # import the taxonomy 
+
+#### There are many ways to add functional annotation to the genes contained in your contigs.db. [COG](ttps://www.ncbi.nlm.nih.gov/COG/) annotation has a [buit in anvio function](anvi-run-ncbi-cogs -c CONTIGS.db --num-threads 20There is more information [here](http://merenlab.org/2016/06/22/anvio-tutorial-v2/#anvi-run-ncbi-cogs) certainly not the only way [Prokka] (https://github.com/tseemann/prokka) and [Interproscan](http://www.ebi.ac.uk/interpro/download.html) are others that are compatible with anvio. If formatted properly, any functional annotation is compatible with anvio. and I have done this for us already. so lets look at the commands that I used to generate these and move on.
+
+    anvi-run-ncbi-cogs -c p214_contigs.db --num-threads 20 
+    
+
+    
     
