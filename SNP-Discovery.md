@@ -1,0 +1,27 @@
+# Here we will look at the SNPs in one of our bins and explore how they change over time. I have not looked into this, so I think that it will be a great exercise.  Lets each pick a high quality bin that we really like.  I will work with Bacteroides fragilis.  Since it is my all time favorite genome
+
+    anvi-split -p PROFILE.db -c p214_contigs.db -C B_fragilis -b Bin_2 -o MAG-B-frag
+    ls MAG-B-frag/Bin_2/
+ 
+AUXILIARY-DATA.h5	CONTIGS.db		CONTIGS.h5		PROFILE.db
+
+    anvi-script-get-collection-info -p MAG-B-frag/Bin_2/PROFILE.db -c MAG-B-frag/Bin_2/CONTIGS.db -C DEFAULT
+    anvi-interactive -p MAG-B-frag/Bin_2/PROFILE.db -c MAG-B-frag/Bin_2/CONTIGS.db
+## Now we call the SNVs 
+
+    p214-merged joevineis$ anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db -p MAG-B-frag/Bin_2/PROFILE.db -C DEFAULT -b ALL_SPLITS --min-coverage-in-each-sample 20 --include-split-names --quince-mode -o B-fragilis-SNVs.txt
+
+## To visualize the SNVs after evaluating the output we need another amazing script
+
+     wget https://raw.githubusercontent.com/meren/anvio-methods-paper-analyses/a57b0cee07e9dd6fc59892114f2ad5bb9df78215/SHARON_et_al/VARIABILITY_REPORTS/02_GEN_FIGURE_SUMMARY.R -O visualize-SNVs.R
+    chmod +x visualize-SNVs.R
+
+## We also need to calculate SNP density
+
+    anvi-gen-variability-profile -c MAGs/E_facealis/CONTIGS.db \
+                               -p MAGs/E_facealis/PROFILE.db \
+                               -C DEFAULT \
+                               -b ALL_SPLITS \
+                               --samples-of-interest additional-files/samples.txt \
+                               -o E-faecalis-SNV-density.txt
+
