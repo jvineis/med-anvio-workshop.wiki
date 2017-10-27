@@ -48,8 +48,7 @@
 
     anvi-interactive -c p214_contigs.db -p PROFILE.db
 
-## 7.  We will work together to create bins and then use those bins to look at SNP discovery
-    
+## 7.  We will work together to create metagenomic assembled genomes and then explore SNPs over time.    
 
     
     
