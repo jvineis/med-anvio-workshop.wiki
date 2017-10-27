@@ -28,8 +28,8 @@ AUXILIARY-DATA.h5	CONTIGS.db		CONTIGS.h5		PROFILE.db
 
 ## We also need to calculate SNP density
 
-    anvi-gen-variability-profile -c MAGs/E_facealis/CONTIGS.db \
-                               -p MAGs/E_facealis/PROFILE.db \
+    anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db \
+                               -p MAG-B-frag/Bin_2/PROFILE.db \
                                -C DEFAULT \
                                -b ALL_SPLITS \
                                -o B-fragilis-SNV-density.txt
