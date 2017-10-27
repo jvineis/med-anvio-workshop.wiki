@@ -20,12 +20,6 @@ AUXILIARY-DATA.h5	CONTIGS.db		CONTIGS.h5		PROFILE.db
                                                       --quince-mode \
                                                       -o B-fragilis-SNVs.txt
 
-    p214-merged joevineis$ anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db \
-                                                        -p MAG-B-frag/Bin_2/PROFILE.db \
-                                                        -C DEFAULT -b ALL_SPLITS \
-                                                        --min-coverage-in-each-sample 20 \
-                                                        -o B-fragilis-SNVs.txt
-
 ## To visualize the SNVs after evaluating the output we need another amazing script
 
      wget https://raw.githubusercontent.com/meren/anvio-methods-paper-analyses/a57b0cee07e9dd6fc59892114f2ad5bb9df78215/SHARON_et_al/VARIABILITY_REPORTS/02_GEN_FIGURE_SUMMARY.R -O visualize-SNVs.R
@@ -38,4 +32,10 @@ AUXILIARY-DATA.h5	CONTIGS.db		CONTIGS.h5		PROFILE.db
                                -C DEFAULT \
                                -b ALL_SPLITS \
                                -o B-fragilis-SNV-density.txt
+
+## To create a pdf of the SNP profiles among samples we can run the script below where "300" represents the number of randomly selected SNP sites to examine and "5089354" is the size of the genome
+
+    $ ./visualize-SNVs.R B-fragilis-SNVs.txt B-fragilis-SNV-density.txt 300 5089354
+
+## Look into [DESMAN](https://github.com/chrisquince/DESMAN#installation) for strain level deconvolution 
 
