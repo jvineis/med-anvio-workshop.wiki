@@ -17,8 +17,13 @@ AUXILIARY-DATA.h5	CONTIGS.db		CONTIGS.h5		PROFILE.db
                                                         -p MAG-B-frag/Bin_2/PROFILE.db \
                                                         -C DEFAULT -b ALL_SPLITS \
                                                         --min-coverage-in-each-sample 20 \ 
-                                                        --include-split-names \
                                                         --quince-mode \
+                                                        -o B-fragilis-SNVs.txt
+
+    p214-merged joevineis$ anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db \ 
+                                                        -p MAG-B-frag/Bin_2/PROFILE.db \
+                                                        -C DEFAULT -b ALL_SPLITS \
+                                                        --min-coverage-in-each-sample 20 \ 
                                                         -o B-fragilis-SNVs.txt
 
 ## To visualize the SNVs after evaluating the output we need another amazing script
