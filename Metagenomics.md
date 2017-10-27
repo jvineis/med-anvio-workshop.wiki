@@ -40,7 +40,7 @@
     centrifuge -f -x $CENTRIFUGE_BASE/p+h+v/p+h+v gene-calls.fa -S centrifuge_hits.tsv # run centrifuge on the gene calls
     anvi-import-taxonomy -c p214_contigs.db -i centrifuge_report.tsv centrifuge_hits.tsv -p centrifuge # import the taxonomy 
 
-#### There are many ways to add functional annotation to the genes contained in your contigs.db. [COG](ttps://www.ncbi.nlm.nih.gov/COG/) annotation has a [buit in anvio function](anvi-run-ncbi-cogs -c CONTIGS.db --num-threads 20There is more information [here](http://merenlab.org/2016/06/22/anvio-tutorial-v2/#anvi-run-ncbi-cogs) certainly not the only way [Prokka] (https://github.com/tseemann/prokka) and [Interproscan](http://www.ebi.ac.uk/interpro/download.html) are others that are compatible with anvio. If formatted properly, any functional annotation is compatible with anvio. and I have done this for us already. so lets look at the commands that I used to generate these and move on.
+#### There are many ways to add functional annotation to the genes contained in your contigs.db. [COG](ttps://www.ncbi.nlm.nih.gov/COG/) annotation can be imported using [anvi-run-ncbi-cogs](http://merenlab.org/2016/10/25/cog-annotation/) There is more information [here](http://merenlab.org/2016/06/22/anvio-tutorial-v2/#anvi-run-ncbi-cogs) certainly not the only way [Prokka] (https://github.com/tseemann/prokka) and [Interproscan](http://www.ebi.ac.uk/interpro/download.html) are others that are compatible with anvio. If formatted properly, any functional annotation is compatible with anvio. and I have done this for us already. so lets look at the commands that I used to generate these and move on.
 
     anvi-run-ncbi-cogs -c p214_contigs.db --num-threads 20 
     
