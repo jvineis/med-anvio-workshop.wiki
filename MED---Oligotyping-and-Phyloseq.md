@@ -17,6 +17,12 @@
     sed 's/-//g' NODE-REPRESENTATIVES.fasta > NODE-REPRESENTATIVES--.fa
     mv NODE-REPRESENTATIVES--.fa NODE-REPRESENTATIVES.fa
     grep ">" NODE-REPRESENTATIVES.fasta | cut -f 1 -d "|" | sed 's/>//g' > NODE-IDs.txt
+    cut -f 1 -d "|" NODE-HITS.txt > NODE-HITS-1.txt
+    cut -f 2 NODE-HITS.txt > NODE-HITS-2.txt
+    paste NODE-HITS-1.txt NODE-HITS-2.txt > NODE-HITS-1-2.txt
+    rm NODE-HITS-1.txt
+    rm NODE-HITS-2.txt
+    mv NODE-HITS-1-2.txt NODE-HITS.txt
 
 ## 5.  Then we search our sequences against the silva tax table.  First we need to download the silva taxonomy table and taxonomy ids from the dropbox and put it somewhere that you will remember.  Mine lives here "/Users/joevineis/scripts/databas/"
 
@@ -30,8 +36,8 @@
 
 ## 7.  Because my script is naive and it doesn't sort the output of the silva phyloseq object.. we have to do it manually.  If you are reading this and its 2018 and I still haven't fixed it.  thats terrible.  You can open in excel and sort the nodes. But I use emacs to save time.
 
-## 8.  Ok.  Its R time  We are going to start by entering in this [function]( (copy and paste)and hope that everything goes great.  Then we will try to run this in R. 
-
+## 8.  Ok.  Its R time  We are going to start by entering in this [function](https://github.com/jvineis/med-anvio-workshop/blob/master/create_phyloseq_object.R) (copy and paste)and hope that everything goes great.  Then we will try to run this in R. 
+    paste the create_phyloseq_object.R txt into your R terminal.  
     phy <- create_phyloseq_object("path_to_MATRIX-COUNT.txt", "path_to_PHYLOSEQ-TAX-OBJECT.txt", "path_to_metadata.txt")
     plot_bar(phy, "samples")
 
