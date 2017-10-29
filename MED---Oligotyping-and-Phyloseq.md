@@ -1,4 +1,4 @@
-# Here we use the merged and filtered illumina 16s rRNA genes as input to MED and visualize the resulting amplicon sequence variants (ASV)s using phyloseq
+# Here we use the merged and filtered illumina 16s rRNA genes as input to MED and visualize the resulting amplicon sequence variants (ASV)s using phyloseq and maybe Gephi too.  
 
 ## 1.  Merge all of the sequences together
 
