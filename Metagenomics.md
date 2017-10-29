@@ -3,30 +3,43 @@
 ## Step one is to download these files to a directory somewhere like here ~/Documents/med-anvio-workshop-metagenomics/
 ## The data we are working with is a meta assembly of three samples obtained from patients with IBD.  The total reads going into the assembly was about 145,000,000 merged reads.  I mapped back each of the individual datasets to the assembly using CLC genomics workbench.  
 
-### 1. We are going to skip this step, but this is how you would generate a contigs database using a bash script that looks like the one below.  It takes quite a while.  Maybe an hour for this assembly which is 90,000,000 contiguous bases. 
+### 1. We are going to skip this step, but this is how you would generate a contigs database using a bash script that looks like the one below.  It takes quite a while.  Maybe an hour for this assembly which is 90,000,000 contiguous bases.  Lets consider making a bash script to keep track of everything.   
 
-    #!/bin/bash
     anvi-gen-contigs-database -f p214_contigs.fa -o p214_contigs.db 
     anvi-run-hmms -c p214_contigs.fa
     
-#### if you have errors associated with your headers that anvio doesn't like. You can try this on your fasta file.  In this case its called "contigs.fa"
+#### if you have errors associated with your headers that anvio doesn't like (when you are working with your own data). You can try this on your fasta file.  In this case its called "contigs.fa"
+    
     anvi-script-reformat-fasta contigs.fa -o contigs-fixed.fa -l 0 --simplify-names
 
+### 2. We are going to skip this step too, but this is how I would generate the initialized bam files that are ready for anvio input.
 
-### 2. We are going to skip this step too, but this is how I would generate the initialize bam files that are ready for anvio input.
 #### first make a list of your sample names based on the bam files in the directory.  My samples are called p6M-Raw.bam, p7M-Raw.bam, p8M-Raw.bam.  To create a list of samples that can be useful for processing I usually do something like this
 
-    ls *Raw.bam | cut -f 1 -d "-"
+    ls *Raw.bam | cut -f 1 -d "-" > samples.txt
 
-### 3.  Now you can profile your samples
+##### The file looks like this
+
+    p6M
+    p7M
+    p8M 
+
+#### To initialize each of the bam files.  I ran this already
+
+    for i in `cat samples.txt`; do anvi-init-bam $i'-Raw.bam'; done
+
+### 3.  Now you can profile your samples.  This is going to create the profile database for each sample. This is what the bash script would look like.  I ran this for us..
 
     #!/bin/bash
-    module load python/3.6.3-201710101533
-
+    anvi-activate-v3
     for i in `cat samples.txt`
     do
         anvi-profile -c p214_contigs.db -i "$i".bam -T 30 -o "$i"-profile -W
     done
+
+#### This is what it would look like on the command line
+
+    for i in `cat samples.txt`; do anvi-profile -c p214_contigs.db -i $i'.bam' -T 30 -o $i'-profile' -W; done
 
 ### 4.  Merge the profiles
 
@@ -34,7 +47,7 @@
 
 ### 5. We can also add some functional genes and taxonomy using the following commands.  You can add information to the contigs database any time which is great.
 
-#### Here is how to generate taxonomy for your gene calls with [centrifuge](http://merenlab.org/2016/06/18/importing-taxonomy/#centrifuge-output).  It can be a little tricky to install, so maybe we can focus on this at some point during a break.  I think it adds a lot to the analysis.  We will skip this step for now as well.
+#### Here is how to generate taxonomy for your gene calls with [centrifuge](http://merenlab.org/2016/06/18/importing-taxonomy/#centrifuge-output).  It can be a little tricky to install, so maybe we can focus on this at some point during a break.  I think it adds a lot to the analysis. I ran this for our contigs database
    
     anvi-get-dna-sequences-for-gene-calls -c p214_contigs.db -o gene-calls.fa # exports the genes for taxonomic assignment
     centrifuge -f -x $CENTRIFUGE_BASE/p+h+v/p+h+v gene-calls.fa -S centrifuge_hits.tsv # run centrifuge on the gene calls
@@ -48,7 +61,9 @@
 
     anvi-interactive -c p214_contigs.db -p PROFILE.db
 
-## 7.  We will work together to create metagenomic assembled genomes and then explore SNPs over time.    
+## 7.  We will work together to create metagenomic assembled genomes and then explore SNPs over time.  
+
+      
 
     
     
