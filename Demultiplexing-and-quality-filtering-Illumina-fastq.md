@@ -3,29 +3,34 @@
 
     mkdir ~/Documents/med-tutorial-16S
 
-## 2. Copy the data to this location and unzip the files: These are MiSeq data 250bp reads that are "mergable"
+## 2. Copy the each of the zipped data files and the  to this location and unzip the files: These are MiSeq data 250bp reads that are "mergable"
 
+    mv ~/Downloads/rRNA16S.zip ~/Documents/med-tutorial-16S
     gunzip *.gz
 
-## 3. Demultiplex the data
+###These files were demultiplexed from and entire raw MiSeq run.. I didn't think that anyone wanted to wait for the entire run to download, so I demultiplexed for us like this.  its always nice to look at what the command is doing and make sure you understand whats happening.  Most software has a help menu which you can access with a "-h" or a "-help" flag.
 
-    mkdir demultiplex
+    iu-demultiplex -h
+
+    mkdir demultiplex # We won't use this directory, because we are skipping this step, but I usually make a directory to separate my raw data from my demultiplexed data.
 
     iu-demultiplex -s barcode_to_sample.txt --r1 Undetermined_S0_L001_R1_001.fastq --r2 Undetermined_S0_L001_R2_001.fastq --index Undetermined_S0_L001_I1_001.fastq -o demultiplexed -x
 
-## 4.  Generate a configs file for each sample
-
-    cd demultiplexed
+## 3.  Generate a configs file for each sample.  The 00_DEMULTIPLEXING_REPORT was created by the iu-demultiplex command
 
     iu-gen-configs 00_DEMULTIPLEXING_REPORT
 
-## 5.  Merge the reads (or quality filter)
+## 4.  Merge the reads (or quality filter)
 
-    ls *.ini | sed 's/\.ini//g' > samples.txt
+    ls *.ini | sed 's/\.ini//g' > samples.txt  # "ls" lists all file that end with an .ini, "sed" is a find and replace tool, and the ">" creates 
 
     for i in `cat samples.txt`; do iu-merge-pairs $i'.ini' -o $i'-merged' --enforce-Q30-check; done
 
-## 6.  Filter the merged reads that have more than three mismatches
+#### remember that you can look at files with the commands "more", "less", "head", "tail".  For example.
+    
+    more 1DPreDNA-merged_STATS
+
+## 5.  Filter the merged reads that have more than three mismatches
 
     for i in `cat samples.txt`; do iu-filter-merged-reads $i'-merged_MERGED' -m 3; done
 
