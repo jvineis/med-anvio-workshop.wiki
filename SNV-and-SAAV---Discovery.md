@@ -1,5 +1,7 @@
 # Here we will look at the SNPs in one of our bins and explore how they change over time. I have not looked into this, so I think that it will be a great exercise.  Lets each pick a high quality bin that we really like.  I will work with Bacteroides fragilis.  Since it is my all time favorite genome
 
+### 1. build the contigs db etc for the bin of interest "Bin_2"
+
     anvi-split -p PROFILE.db -c p214_contigs.db -C B_fragilis -b Bin_2 -o MAG-B-frag
     ls MAG-B-frag/Bin_2/
  
@@ -14,7 +16,7 @@
     anvi-interactive -p MAG-B-frag/Bin_2/PROFILE.db \
                      -c MAG-B-frag/Bin_2/CONTIGS.db \
 
-## Now we call the SNVs 
+### 2. Now we call the SNVs 
 
     p214-merged joevineis$ anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db \ 
                                                       -p MAG-B-frag/Bin_2/PROFILE.db \
@@ -41,4 +43,6 @@
     $ ./visualize-SNVs.R B-fragilis-SNVs.txt B-fragilis-SNV-density.txt 300 5089354
 
 ## Look into [DESMAN](https://github.com/chrisquince/DESMAN#installation) for strain level deconvolution 
+
+##
 
