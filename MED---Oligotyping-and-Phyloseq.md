@@ -11,7 +11,7 @@
     decompose sequences-to-oligotype-padded.fa -M 20  
 
 ## 3.  Explore the output!
-## 4.  Here is a way to assign taxonomy using [vsearch](https://github.com/torognes/vsearch).  The NODE-REPRESENTATIVES.fa is a file produced by the decompose command.  First we need to remove the "-" characters from this file.
+## 4.  Here is a way to assign taxonomy using [vsearch](https://github.com/torognes/vsearch).  The NODE-REPRESENTATIVES.fa is a file produced by the decompose command.  First we need to remove the "-" characters from this file. Then run vsearch and perform some file formatting steps.
 
     cd sequences-to-oligotype-padded-m0.10-A0-M20-d4
     sed 's/-//g' NODE-REPRESENTATIVES.fasta > NODE-REPRESENTATIVES--.fa
