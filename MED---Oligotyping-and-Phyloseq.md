@@ -26,12 +26,11 @@
 
     python ~/scripts/mu-silva_ids_to_phyloseq.py ~/scripts/databas/silva119.tax NODE-HITS.txt NODE-IDs.txt
 
-#### If it worked properly, you will have a file called 
+#### If it worked properly, you will have a file called "PHYLOSEQ-TAX-OBJECT.txt"
 
 ## 7.  Because my script is naive and it doesn't sort the output of the silva phyloseq object.. we have to do it manually.  If you are reading this and its 2018 and I still haven't fixed it.  thats terrible.  You can open in excel and sort the nodes. But I use emacs to save time.
 
-
-## 8.  Ok.  Its R time  We are going to start by entering in this function and hope that everything goes great.  Then we will try to run this in R.  
+## 8.  Ok.  Its R time  We are going to start by entering in this [function]( (copy and paste)and hope that everything goes great.  Then we will try to run this in R. 
 
     phy <- create_phyloseq_object("path_to_MATRIX-COUNT.txt", "path_to_PHYLOSEQ-TAX-OBJECT.txt", "path_to_metadata.txt")
     plot_bar(phy, "samples")
