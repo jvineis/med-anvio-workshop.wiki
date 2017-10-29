@@ -3,7 +3,10 @@
     anvi-split -p PROFILE.db -c p214_contigs.db -C B_fragilis -b Bin_2 -o MAG-B-frag
     ls MAG-B-frag/Bin_2/
  
-AUXILIARY-DATA.h5	CONTIGS.db		CONTIGS.h5		PROFILE.db
+    AUXILIARY-DATA.h5	
+    CONTIGS.db		
+    CONTIGS.h5		
+    PROFILE.db
 
     anvi-script-get-collection-info -p MAG-B-frag/Bin_2/PROFILE.db \
                                     -c MAG-B-frag/Bin_2/CONTIGS.db \
