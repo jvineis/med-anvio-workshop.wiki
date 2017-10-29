@@ -46,6 +46,22 @@
     phy_abund <- transform_sample_counts(phy, function(x) x/sum(x)*100)
     plot_bar(phy_abund, "samples", fill = "Class")
 
+### Maybe we want to look at a particular taxa
+
+    gamma <- subset_taxa(phy_abund, Class=="Gammaproteobacteria")
+    plot_bar(gamma, "samples", fill="Order")
+
+### Or a heatmap of the total community
+
+    plot_heatmap(phy_abund, method = "NMDS", distance = "bray", sample.label="samples")
+    plot_heatmap(gamma)
+
+### Or ordination
+
+    phy_abund_ord = ordinate(phy_abund, "NMDS", "bray")
+    p = plot_ordination(count_prune, count_prune.ord, type = "site", color = "site", shape = "veg" )
+    p + geom_point(size = 7, alpha = 0.75)
+
 ### There are many other descriptive and analytical operations within phyloseq.  Now you have some data to explore.  Just keep in mind how much data we left behind.  Knowing where you lost data along the way is one of the biggest advantages to processing your data according to this tutorial.
 
      
