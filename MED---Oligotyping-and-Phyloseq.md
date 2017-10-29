@@ -13,19 +13,20 @@
 ## 3.  Explore the output!
 ## 4.  Here is a way to assign taxonomy using [vsearch](https://github.com/torognes/vsearch).  The NODE-REPRESENTATIVES.fa is a file produced by the decompose command.  First we need to remove the "-" characters from this file.
 
-    sed 's/-//g' NODE-REPRESENTATIVES.fa > NODE-REPRESENTATIVES--.fa
+    cd sequences-to-oligotype-padded-m0.10-A0-M20-d4
+    sed 's/-//g' NODE-REPRESENTATIVES.fasta > NODE-REPRESENTATIVES--.fa
     mv NODE-REPRESENTATIVES--.fa NODE-REPRESENTATIVES.fa
     grep ">" NODE-REPRESENTATIVES.fasta | cut -f 1 -d "|" | sed 's/>//g' > NODE-IDs.txt
 
-## 5.  Then we search our sequences against the silva tax table
+## 5.  Then we search our sequences against the silva tax table.  First we need to download the silva taxonomy table and taxonomy ids from the dropbox and put it somewhere that you will remember.  Mine lives here "/Users/joevineis/scripts/databas/"
 
-    vsearch --usearch_global NODE-REPRESENTATIVES.fasta --db /groups/g454/blastdbs/gast_distributions/silva119.fa --blast6out NODE-HITS.txt --id 0.6
+    vsearch --usearch_global NODE-REPRESENTATIVES.fasta --db /Users/joevineis/scripts/databas/silva119.fa --blast6out NODE-HITS.txt --id 0.6
 
 ## 6. Now we can make a phyloseq taxa object using this [script]()
 
     python ~/scripts/mu-silva_ids_to_phyloseq.py ~/scripts/databas/silva119.tax NODE-HITS.txt NODE-IDs.txt
 
-## 7.  Because my script is stupid and it doesn't sort the output of the phyloseq object.. we have to do it manually.  If you are reading this and its 2018 and I still haven't fixed it.  thats terrible.  You can open in excel and sort the nodes. But I use emacs to save time.
+## 7.  Because my script is naive and it doesn't sort the output of the silva phyloseq object.. we have to do it manually.  If you are reading this and its 2018 and I still haven't fixed it.  thats terrible.  You can open in excel and sort the nodes. But I use emacs to save time.
 
 
 ## 8.  Ok.  Its R time  We are going to start by entering in this function and hope that everything goes great.  Then we will try to run this in R.  
