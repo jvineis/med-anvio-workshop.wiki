@@ -57,13 +57,33 @@
 
     anvi-run-ncbi-cogs -c p214_contigs.db --num-threads 20 
 
-### 6. Visualize
+### 6. Lets take a look at the expected number of genomes
+
+    anvi-display-contigs-stats p214_contigs.db
+
 
     anvi-interactive -c p214_contigs.db -p PROFILE.db
 
-## 7.  We will work together to create metagenomic assembled genomes and then explore SNPs over time.  
+## 7.  We will work together to create metagenomic assembled genomes.  
 
-      
+    anvi-interactive -c p214_contigs.db -p PROFILE.db
+
+# 8.  We can summarize a collection without using the visualization
+
+    anvi-summarize -p SAMPLES-MERGED/PROFILE.db -c p214_contigs.db -o SAMPLES-SUMMARY -C CONCOCT   
+
+# 9.  Visualize through a server.  Here is an example were the server example is mine
+
+    ssh -L 8080:localhost:8080 jvineis@server
+    cd /workspace/jvineis/p214-for-workshop/
+    module load python/3.6.3-201710101533
+    anvi-interactive -c p214_contigs.db -p p214-merged/PROFILE.db --server-only -P 8080 
+
+### then go to your browser and do this.. It just feels so good to not have to move a bunch of files around.  Doesn't it.
+
+    http://localhost:8080 
+
+   
 
     
     
