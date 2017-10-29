@@ -20,11 +20,13 @@
 
 ## 5.  Then we search our sequences against the silva tax table.  First we need to download the silva taxonomy table and taxonomy ids from the dropbox and put it somewhere that you will remember.  Mine lives here "/Users/joevineis/scripts/databas/"
 
-    vsearch --usearch_global NODE-REPRESENTATIVES.fasta --db /Users/joevineis/scripts/databas/silva119.fa --blast6out NODE-HITS.txt --id 0.6
+    vsearch --usearch_global NODE-REPRESENTATIVES.fa --db /Users/joevineis/scripts/databas/silva119.fa --blast6out NODE-HITS.txt --id 0.6
 
-## 6. Now we can make a phyloseq taxa object using this [script]()
+## 6. Now we can make a phyloseq taxa object using this [script](https://github.com/jvineis/med-anvio-workshop/blob/master/mu-silva_ids_to_phyloseq.py)
 
     python ~/scripts/mu-silva_ids_to_phyloseq.py ~/scripts/databas/silva119.tax NODE-HITS.txt NODE-IDs.txt
+
+#### If it worked properly, you will have a file called 
 
 ## 7.  Because my script is naive and it doesn't sort the output of the silva phyloseq object.. we have to do it manually.  If you are reading this and its 2018 and I still haven't fixed it.  thats terrible.  You can open in excel and sort the nodes. But I use emacs to save time.
 
