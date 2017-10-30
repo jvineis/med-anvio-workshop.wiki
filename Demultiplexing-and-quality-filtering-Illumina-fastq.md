@@ -1,4 +1,4 @@
-# Now we are ready to play with some real sequence data. Download the 16S rRNA gene sequences and the barcode to index file located [here](https://www.dropbox.com/sh/cnev4zkfkcgjrrt/AADWa-lser2iOkrivK_GOg7ta/metagenomics?dl=0)
+# Now we are ready to play with some real sequence data. Download the 16S rRNA gene sequences and the barcode to index file located [here](https://www.dropbox.com/sh/cnev4zkfkcgjrrt/AABExjj0Rr4_TUMRLGtshdNga/rRNA16S?dl=0)
 ## 1. Make a directory for the 16S tutorial.
 
     mkdir ~/Documents/med-tutorial-16S
