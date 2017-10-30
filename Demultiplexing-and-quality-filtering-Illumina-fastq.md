@@ -25,6 +25,8 @@
 
     ls *.ini | sed 's/\.ini//g' > samples.txt  # "ls" lists all file that end with an .ini, "sed" is a find and replace tool, and the ">" creates 
 
+    gunzip *.ini # we have to unzip the fastq files to run the following code
+
     for i in `cat samples.txt`; do iu-merge-pairs $i'.ini' -o $i'-merged' --enforce-Q30-check; done
 
 #### remember that you can look at files with the commands "more", "less", "head", "tail".  For example.
