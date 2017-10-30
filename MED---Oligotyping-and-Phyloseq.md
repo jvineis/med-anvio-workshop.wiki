@@ -17,12 +17,6 @@
     sed 's/-//g' NODE-REPRESENTATIVES.fasta > NODE-REPRESENTATIVES--.fa
     mv NODE-REPRESENTATIVES--.fa NODE-REPRESENTATIVES.fa
     grep ">" NODE-REPRESENTATIVES.fasta | cut -f 1 -d "|" | sed 's/>//g' > NODE-IDs.txt
-    cut -f 1 -d "|" NODE-HITS.txt > NODE-HITS-1.txt
-    cut -f 2 NODE-HITS.txt > NODE-HITS-2.txt
-    paste NODE-HITS-1.txt NODE-HITS-2.txt > NODE-HITS-1-2.txt
-    rm NODE-HITS-1.txt
-    rm NODE-HITS-2.txt
-    mv NODE-HITS-1-2.txt NODE-HITS.txt
 
 ## 5.  Then we search our sequences against the silva tax table.  First we need to download the silva taxonomy table and taxonomy ids from the dropbox and put it somewhere that you will remember.  Mine lives here "/Users/joevineis/scripts/databas/"
 
