@@ -18,16 +18,23 @@
     iu-demultiplex -s barcode_to_sample.txt --r1 Undetermined_S0_L001_R1_001.fastq --r2 Undetermined_S0_L001_R2_001.fastq --index Undetermined_S0_L001_I1_001.fastq -o demultiplexed -x
 
 ## 3.  Generate a configs file for each sample.  The 00_DEMULTIPLEXING_REPORT was created by the iu-demultiplex command
+### The configs file will tell our pipeline which paired reads go together.
 
     iu-gen-configs 00_DEMULTIPLEXING_REPORT
 
 ## 4.  Merge the reads (or quality filter)
+### In this sequencing design, the fragments are 270 bp and they have 150 paired-end reads. The `iu-merge-pairs` function will merge overlapping reads and the `enforce-Q30-check` will trim low quality scores on the non-overlapping part of the reads. Note that if your fragments are larger and the paired end reads do not overlap, then the reads will stay independent and you will have to do your own quality trimming 
 
-    ls *.ini | sed 's/\.ini//g' > samples.txt  # "ls" lists all file that end with an .ini, "sed" is a find and replace tool, and the ">" creates 
+    ls *.ini | sed 's/\.ini//g' > samples.txt  # "ls" lists all file that end with an .ini, "sed" is a find and replace tool, and the ">" creates a new file. We are finding "*\.ini" and replacing it with "", use forward slash before because unix hates dots
 
     gunzip *.ini # we have to unzip the fastq files to run the following code
 
+    screen # opening a screen will allow merging to happen in the background even if your computer falls asleep
+
     for i in `cat samples.txt`; do iu-merge-pairs $i'.ini' -o $i'-merged' --enforce-Q30-check; done
+
+### the merging is only working for overlapping reads, which is what we are doing today. However if the merging doesn't happen because the pairs don't overlap, then you would just use quality filtering and visualize with iu-filter-quality-minoche, there is also iu-filter-quality-bokulich from the illumina-utils. We aren't doing this today because we will be merging. `enforce-Q30-check` is looking at quality on the ends, not just where the reads are overlapping. The script is looking at the correlation in the early part of the reads to see if the whole read is going to suck.
+
 
 #### remember that you can look at files with the commands "more", "less", "head", "tail".  For example.
     
