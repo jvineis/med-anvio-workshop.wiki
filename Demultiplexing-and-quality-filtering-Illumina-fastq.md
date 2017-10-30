@@ -6,6 +6,7 @@
 ## 2. Copy the each of the zipped data files and the  to this location and unzip the files: These are MiSeq data 250bp reads that are "mergable"
 
     mv ~/Downloads/rRNA16S.zip ~/Documents/med-tutorial-16S
+    unzip rRNA16S.zip
     gunzip *.gz
 
 ###These files were demultiplexed from and entire raw MiSeq run.. I didn't think that anyone wanted to wait for the entire run to download, so I demultiplexed for us like this.  its always nice to look at what the command is doing and make sure you understand whats happening.  Most software has a help menu which you can access with a "-h" or a "-help" flag.
