@@ -67,8 +67,11 @@ Looking at gene orthologs and seeing if a match in NCBI.
 
     anvi-display-contigs-stats p214_contigs.db
 
+This displays the number of single copy genes in your data, which can be an indication of the number of genomes in your sample.
 
     anvi-interactive -c p214_contigs.db -p PROFILE.db
+
+When you are profiling, you have to determine the minimum length for your contigs.
 
 ### 7.  We will work together to create metagenomic assembled genomes.  
 
