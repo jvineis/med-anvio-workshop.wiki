@@ -1,4 +1,4 @@
-#  Example of Anvio metagenomics workflow  There is a way better and more comprehensive tutorial [here](http://merenlab.org/2016/06/22/anvio-tutorial-v2/)
+#  Example of Anvio metagenomics workflow  There is a way better and more comprehensive tutorial [here](https://www.dropbox.com/sh/cnev4zkfkcgjrrt/AADWa-lser2iOkrivK_GOg7ta/metagenomics?dl=0)
 ## The input for this example can be found [here](https://www.dropbox.com/home/med-anvio-workshop/metagenomics)
 ## Step one is to download these files to a directory somewhere like here ~/Documents/med-anvio-workshop-metagenomics/
 ## The data we are working with is a meta assembly of three samples obtained from patients with IBD.  The total reads going into the assembly was about 145,000,000 merged reads.  I mapped back each of the individual datasets to the assembly using CLC genomics workbench.  
