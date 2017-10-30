@@ -42,7 +42,7 @@ The merging is only working for overlapping reads, which is what we are doing to
 * FAILED are reads that failed to merge
 * FAILED_Q30 are reads that failed quality check
 * FAILED_WITH_Ns whether you get rid of reads with Ns
-* MERGED success!
+* MERGED success! If you inspect this file, you will see that it specifies the number of mismatches for a single read. If there is a mismatch, it takes the read for which the quality score is highest. The stats file gives more information.
 * MISMATCHES_BREAKDOWN mismatches found in merged region between reads
 
 ## 5.  Filter the merged reads that have more than three mismatches
