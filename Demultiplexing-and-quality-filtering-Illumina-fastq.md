@@ -35,10 +35,15 @@
 
 ### the merging is only working for overlapping reads, which is what we are doing today. However if the merging doesn't happen because the pairs don't overlap, then you would just use quality filtering and visualize with iu-filter-quality-minoche, there is also iu-filter-quality-bokulich from the illumina-utils. We aren't doing this today because we will be merging. `enforce-Q30-check` is looking at quality on the ends, not just where the reads are overlapping. The script is looking at the correlation in the early part of the reads to see if the whole read is going to suck.
 
-
 #### remember that you can look at files with the commands "more", "less", "head", "tail".  For example.
     
     more 1DPreDNA-merged_STATS
+
+* FAILED are reads that failed to merge
+* FAILED_Q30 are reads that failed quality check
+* FAILED_WITH_Ns whether you get rid of reads with Ns
+* MERGED success!
+* MISMATCHES_BREAKDOWN mismatches found in merged region between reads
 
 ## 5.  Filter the merged reads that have more than three mismatches
 
