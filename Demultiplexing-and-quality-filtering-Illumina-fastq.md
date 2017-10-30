@@ -1,4 +1,4 @@
-# Now we are ready to play with some real sequence data. Download the 16S rRNA gene sequences and the barcode to index file located [here](https://www.dropbox.com/home/med-anvio-workshop/rRNA16S)
+# Now we are ready to play with some real sequence data. Download the 16S rRNA gene sequences and the barcode to index file located [here](https://www.dropbox.com/sh/cnev4zkfkcgjrrt/AABfkJqyQUqicZZLXWCR3g9va?dl=0)
 ## 1. Make a directory for the 16S tutorial.
 
     mkdir ~/Documents/med-tutorial-16S
