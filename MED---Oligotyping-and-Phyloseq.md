@@ -11,7 +11,7 @@
     decompose sequences-to-oligotype-padded.fa -M 20  
 
 ## 3.  Explore the output!
-## 4.  Here is a way to assign taxonomy using [vsearch](https://github.com/torognes/vsearch).  The NODE-REPRESENTATIVES.fa is a file produced by the decompose command.  First we need to remove the "-" characters from this file. Then run vsearch and perform some file formatting steps.
+## 4.  Here is a way to assign taxonomy using [vsearch](https://github.com/torognes/vsearch).  The NODE-REPRESENTATIVES.fa is a file produced by the decompose command.  First we need to remove the "-" characters from this file. 
 
     cd sequences-to-oligotype-padded-m0.10-A0-M20-d4
     sed 's/-//g' NODE-REPRESENTATIVES.fasta > NODE-REPRESENTATIVES--.fa
@@ -27,6 +27,16 @@
 ## 5.  Then we search our sequences against the silva tax table.  First we need to download the silva taxonomy table and taxonomy ids from the dropbox and put it somewhere that you will remember.  Mine lives here "/Users/joevineis/scripts/databas/"
 
     vsearch --usearch_global NODE-REPRESENTATIVES.fa --db /Users/joevineis/scripts/databas/silva119.fa --blast6out NODE-HITS.txt --id 0.6
+
+####  perform some file formatting steps.
+    
+    cut -f 1 -d "|" NODE-HITS.txt > NODE-HITS-1.txt
+    cut -f 2 NODE-HITS.txt > NODE-HITS-2.txt
+    paste NODE-HITS-1.txt NODE-HITS-2.txt > NODE-HITS-1-2.txt
+    rm NODE-HITS-1.txt
+    rm NODE-HITS-2.txt
+    mv NODE-HITS-1-2.txt NODE-HITS.txt
+    
 
 ## 6. Now we can make a phyloseq taxa object using this [script](https://github.com/jvineis/med-anvio-workshop/blob/master/mu-silva_ids_to_phyloseq.py)
 
