@@ -18,12 +18,12 @@
 
 ### 2. Now we call the SNVs 
 
-    p214-merged joevineis$ anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db \ 
-                                                      -p MAG-B-frag/Bin_2/PROFILE.db \
-                                                      -C DEFAULT -b ALL_SPLITS \
-                                                      --min-coverage-in-each-sample 20 \
-                                                      --quince-mode \
-                                                      -o B-fragilis-SNVs.txt
+    anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db \ 
+                                 -p MAG-B-frag/Bin_2/PROFILE.db \
+                                 -C DEFAULT -b ALL_SPLITS \
+                                 --min-coverage-in-each-sample 20 \
+                                 --quince-mode \
+                                 -o B-fragilis-SNVs.txt
 
 ### 3. To visualize the SNVs after evaluating the output we need another amazing script
 
