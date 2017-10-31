@@ -16,15 +16,15 @@
 We should also look at our summary output while the anvi-script-FASTA-to-contigs-db is running. 
     
     name    contigs_db_path
-    Bin_1-contigs	Bin_1-contigs.db
-    Bin_10-contigs	Bin_10-contigs.db
-    Bin_11-contigs	Bin_11-contigs.db
-    Bin_2-contigs	Bin_2-contigs.db
-    Bin_3-contigs	Bin_3-contigs.db
-    Bin_4-contigs	Bin_4-contigs.db
-    Bin_6-contigs	Bin_6-contigs.db
-    Bin_7-contigs	Bin_7-contigs.db
-    Bin_9-contigs	Bin_9-contigs.db
+    Bin_1_contigs	Bin_1_contigs.db
+    Bin_10_contigs	Bin_10_contigs.db
+    Bin_11_contigs	Bin_11_contigs.db
+    Bin_2_contigs	Bin_2_contigs.db
+    Bin_3_contigs	Bin_3_contigs.db
+    Bin_4_contigs	Bin_4_contigs.db
+    Bin_6_contigs	Bin_6_contigs.db
+    Bin_7_contigs	Bin_7_contigs.db
+    Bin_9_contigs	Bin_9_contigs.db
 
 ### 3. When the each of the databases are complete.  we can look into the available genes to align for phylogenetic inference.
 
