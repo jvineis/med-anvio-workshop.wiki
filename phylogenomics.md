@@ -42,6 +42,7 @@ We should also look at our summary output while the anvi-script-FASTA-to-contigs
                                 --gene-names Ribosomal_L1,Ribosomal_L2,Ribosomal_L3,Ribosomal_L4,Ribosomal_L5,Ribosomal_L6 \
                                 --return-best-hit \
                                 --get-aa-sequences \
+                                --max-num-genes-missing-from-bin 1 \
                                 --concatenate
 
 ### 5.  Generate a tree file -  YOU MIGHT WANT TO CONSIDER THAT THERE ARE MANY OTHER TREE BUILDING APPROACHES. 
