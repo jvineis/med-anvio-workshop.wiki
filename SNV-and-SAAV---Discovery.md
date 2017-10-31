@@ -33,10 +33,10 @@
 ### 4. We also need to calculate SNP density
 
     anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db \
-                               -p MAG-B-frag/Bin_2/PROFILE.db \
-                               -C DEFAULT \
-                               -b ALL_SPLITS \
-                               -o B-fragilis-SNV-density.txt
+                                 -p MAG-B-frag/Bin_2/PROFILE.db \
+                                 -C DEFAULT \
+                                 -b ALL_SPLITS \
+                                 -o B-fragilis-SNV-density.txt
 
 ### 5. To create a pdf of the SNP profiles among samples we can run the script below where "300" represents the number of randomly selected SNP sites to examine and "5089354" is the size of the genome
 
