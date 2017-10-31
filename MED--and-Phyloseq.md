@@ -38,10 +38,18 @@
 
 #### If it worked properly, you will have a file called "PHYLOSEQ-TAX-OBJECT.txt"
 
-## 7.  Because my script is naive and it doesn't sort the output of the silva phyloseq object.. we have to do it manually.  If you are reading this and its 2018 and I still haven't fixed it.  thats terrible.  You can open in excel and sort the nodes. But I use emacs to save time.
+## 7.  Because my script is naive and it doesn't sort the output of the silva phyloseq object.. we have to do it manually.  If you are reading this and its 2018 and I still haven't fixed it.  thats terrible.  You can open in excel and sort the nodes. But I use emacs to save time.  The file needs to look like this.
+
+    node;Domain;Phylum;Class;Order;Family;Genus;Species;Subsp
+    000000022;Bacteria;Actinobacteria;Acidimicrobiia;Acidimicrobiales;Acidimicrobiaceae
+    000000028;Bacteria;Actinobacteria;Acidimicrobiia;Acidimicrobiales;Acidimicrobiaceae;Ilumatobacter
+    000000036;Bacteria;Actinobacteria;Acidimicrobiia;Acidimicrobiales
+    000000042;Bacteria;Bacteroidetes;Sphingobacteriia;Sphingobacteriales;Saprospiraceae
+    000000082;Bacteria;Firmicutes;Clostridia;Clostridiales;Peptostreptococcaceae;Fusibacter
 
 ## 8.  Ok.  Its R time  We are going to start by entering in this [function](https://github.com/jvineis/med-anvio-workshop/blob/master/create_phyloseq_object.R) (copy and paste)and hope that everything goes great.  Then we will try to run this in R. 
-    paste the create_phyloseq_object.R txt into your R terminal.  
+    
+    paste the [create_phyloseq_object.R] txt into your R terminal.  
     phy <- create_phyloseq_object("path_to_MATRIX-COUNT.txt", "path_to_PHYLOSEQ-TAX-OBJECT.txt", "path_to_metadata.txt")
     plot_bar(phy, "samples")
 
