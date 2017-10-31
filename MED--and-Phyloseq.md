@@ -49,7 +49,7 @@
 
 ## 8.  Ok.  Its R time  We are going to start by entering in this [function](https://github.com/jvineis/med-anvio-workshop/blob/master/create_phyloseq_object.R) (copy and paste)and hope that everything goes great.  Then we will try to run this in R. 
     
-    paste the [create_phyloseq_object.R] txt into your R terminal.  
+    paste the [create_phyloseq_object.R](https://github.com/jvineis/med-anvio-workshop/blob/master/create_phyloseq_object.R) txt into your R terminal.  
     phy <- create_phyloseq_object("path_to_MATRIX-COUNT.txt", "path_to_PHYLOSEQ-TAX-OBJECT.txt", "path_to_metadata.txt")
     plot_bar(phy, "samples")
 
