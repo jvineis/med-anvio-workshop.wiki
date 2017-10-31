@@ -18,12 +18,7 @@
 
 ### 2. Now we call the SNVs 
 
-    anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db \ 
-                                 -p MAG-B-frag/Bin_2/PROFILE.db \
-                                 -C DEFAULT -b ALL_SPLITS \
-                                 --min-coverage-in-each-sample 20 \
-                                 --quince-mode \
-                                 -o B-fragilis-SNVs.txt
+    anvi-gen-variability-profile -c MAG-B-frag/Bin_2/CONTIGS.db -p MAG-B-frag/Bin_2/PROFILE.db -C DEFAULT -b ALL_SPLITS --min-coverage-in-each-sample 20 --quince-mode -o B-fragilis-SNVs.txt
 
 ### 3. To visualize the SNVs after evaluating the output we need another amazing script
 
@@ -40,7 +35,19 @@
 
 ### 5. To create a pdf of the SNP profiles among samples we can run the script below where "300" represents the number of randomly selected SNP sites to examine and "5089354" is the size of the genome
 
+    R
+    install.packages(c('ggplot2', 'reshape2', 'reshape', 'gridExtra', 'grid', 'plyr', 'gtools'))
+    q()
     $ ./visualize-SNVs.R B-fragilis-SNVs.txt B-fragilis-SNV-density.txt 300 5089354
+
+### 6. Sometimes steps 1-5 are great but something is terrible and you want to explode because the R script won't work.  Thank God anvio came up with something else..
+
+    anvi-script-snvs-to-interactive B-fragilis-SNVs.txt -o bfrag_snvs
+    p214-merged joevineis$ anvi-interactive -d bfrag_snvs/view_data.txt -s bfrag_snvs/samples.db -t bfrag_snvs/tree.txt -p bfrag_snvs/profile.db -A bfrag_snvs/additional_view_data.txt --manual
+
+### 7.  In stead of SNV it might be a better choice to look at SAAV.  
+
+
 
 ### 6. Look into [DESMAN](https://github.com/chrisquince/DESMAN#installation) for strain level deconvolution 
 
