@@ -1,4 +1,5 @@
-# A look at our bins in a phylogenetic context. another [example](http://merenlab.org/2017/06/07/phylogenomics/) of a similar exercise with more description. 
+# A look at our bins in a phylogenetic context. another [example](http://merenlab.org/2017/06/07/phylogenomics/) of a similar exercise with more description.  [ETE toolkit](https://github.com/etetoolkit/ete) is also pretty cool 
+
 ### 1. We saved our collection and generated a "SUMMARY_default" directory in our anvio directory.  We want to pull out each of the fasta files that we created during the binning exercise and create a contigs.db for each
   
     mkdir phylogenomics 
@@ -42,7 +43,7 @@ We should also look at our summary output while the anvi-script-FASTA-to-contigs
                                 --gene-names Ribosomal_L1,Ribosomal_L2,Ribosomal_L3,Ribosomal_L4,Ribosomal_L5,Ribosomal_L6 \
                                 --return-best-hit \
                                 --get-aa-sequences \
-                                --max-num-genes-missing-from-bin 1 \
+                                --max-num-genes-missing-from-bin 0 \
                                 --concatenate
 
 ### 5.  Generate a tree file -  YOU MIGHT WANT TO CONSIDER THAT THERE ARE MANY OTHER TREE BUILDING APPROACHES. 
@@ -54,7 +55,7 @@ We should also look at our summary output while the anvi-script-FASTA-to-contigs
 
     anvi-interactive -p phylogenomic-profile.db \
                  -t phylogenomic-tree.txt \
-                 --title "Phylogenomics Tutorial Example #1" \
+                 --title "Bob Ross Tree" \
                  --manual
 
 ### 6.  We could have done this more simply but I wanted to show you how it was done with outside sources such as NCBI genomes.  Here is how I would normally do this with MAGs that I created.
@@ -66,6 +67,7 @@ We should also look at our summary output while the anvi-script-FASTA-to-contigs
                                      --gene-name Ribosomal_L1,Ribosomal_L2,Ribosomal_L3,Ribosomal_L4,Ribosomal_L5,Ribosomal_L6 \
                                      --return-best-hit \
                                      --get-aa-sequences \
+                                     --max-num-genes-missing-from-bin 2 \
                                      --concatenate
 
 
