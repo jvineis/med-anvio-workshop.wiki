@@ -45,10 +45,6 @@
     anvi-script-snvs-to-interactive B-fragilis-SNVs.txt -o bfrag_snvs
     p214-merged joevineis$ anvi-interactive -d bfrag_snvs/view_data.txt -s bfrag_snvs/samples.db -t bfrag_snvs/tree.txt -p bfrag_snvs/profile.db -A bfrag_snvs/additional_view_data.txt --manual
 
-### 7.  In stead of SNV it might be a better choice to look at SAAV.  
-
-
-
 ### 6. Look into [DESMAN](https://github.com/chrisquince/DESMAN#installation) for strain level deconvolution 
 
 ### 7. We can also explore the SAAV (single amino acid variation).
