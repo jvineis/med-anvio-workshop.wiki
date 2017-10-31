@@ -30,6 +30,8 @@
 
 ### 3.  Now you can profile your samples.  This is going to create the profile database for each sample. This is what the bash script would look like.  I ran this for us..
 
+You have to create a database for each sample separately and then merge them.
+
     #!/bin/bash
     anvi-activate-v3
     for i in `cat samples.txt`
