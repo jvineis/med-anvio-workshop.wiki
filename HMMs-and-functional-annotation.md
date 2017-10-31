@@ -1,0 +1,3 @@
+### 1. How to add HMMs to your contigs.db.  I usually go after genes that I'm interested in using the [pfam](http://pfam.xfam.org/) database. From there you need to create a custom database that agrees with the strict demands of [anvio](http://merenlab.org/2016/05/21/archaeal-single-copy-genes/).  You need to have all of the files formatted properly as explained [here](http://merenlab.org/2016/05/21/archaeal-single-copy-genes/).  Then you can run.
+
+   anvi-run-hmms -c "your_contigs.db" "path/to/hmm/directory"
