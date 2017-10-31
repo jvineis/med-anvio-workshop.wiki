@@ -69,7 +69,9 @@ Looking at gene orthologs and seeing if a match in NCBI.
 
 This displays the number of single copy genes in your data, which can be an indication of the number of genomes in your sample.
 
-    anvi-interactive -c p214_contigs.db -p PROFILE.db
+#### we can use this information to make a better guess at how many clusters are there.    
+
+    anvi-cluster-with-concoct -c p214_contigs.db -p PROFILE.db --num-clusters 30 -C concoct_30
 
 When you are profiling, you have to determine the minimum length for your contigs.
 
