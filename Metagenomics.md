@@ -79,6 +79,14 @@ When you are profiling, you have to determine the minimum length for your contig
 
     anvi-interactive -c p214_contigs.db -p PROFILE.db
 
+### 8.  We can add some samples information which will make our tree pretty.
+
+    http://merenlab.org/2015/11/10/samples-db/
+
+##### get the sample names 
+   
+    sqlite3 p214_contigs.db 'select value from self where key = "samples";'
+
 ### 8.  We can summarize a collection without using the visualization
 
     anvi-summarize -p SAMPLES-MERGED/PROFILE.db -c p214_contigs.db -o SAMPLES-SUMMARY -C CONCOCT   
