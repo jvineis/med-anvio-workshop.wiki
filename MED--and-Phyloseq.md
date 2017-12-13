@@ -22,16 +22,6 @@
 
     vsearch --usearch_global NODE-REPRESENTATIVES.fa --db /Users/joevineis/scripts/databas/silva119.fa --blast6out NODE-HITS.txt --id 0.6
 
-####  perform some file formatting steps.
-    
-    cut -f 1 -d "|" NODE-HITS.txt > NODE-HITS-1.txt
-    cut -f 2 NODE-HITS.txt > NODE-HITS-2.txt
-    paste NODE-HITS-1.txt NODE-HITS-2.txt > NODE-HITS-1-2.txt
-    rm NODE-HITS-1.txt
-    rm NODE-HITS-2.txt
-    mv NODE-HITS-1-2.txt NODE-HITS.txt
-    
-
 ## 6. Now we can make a phyloseq taxa object using this [script](https://github.com/jvineis/med-anvio-workshop/blob/master/mu-silva_ids_to_phyloseq.py)
 
     python ~/scripts/mu-silva_ids_to_phyloseq.py ~/scripts/databas/silva119.tax NODE-HITS.txt NODE-IDs.txt
